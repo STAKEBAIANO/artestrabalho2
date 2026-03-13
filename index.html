@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>SmartBottle</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#00aaff;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+section{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+h2{
+color:#00aaff;
+}
+
+.produto{
+text-align:center;
+}
+
+.produto img{
+width:280px;
+border-radius:10px;
+}
+
+.beneficios{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+flex:1;
+min-width:200px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.preco{
+text-align:center;
+font-size:28px;
+margin-top:20px;
+}
+
+.botao{
+display:inline-block;
+padding:15px 30px;
+background:#00aaff;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+.compra{
+display:none;
+margin-top:40px;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+.qrcode{
+text-align:center;
+margin-top:20px;
+}
+
+.loader{
+display:none;
+margin:30px auto;
+border:8px solid #f3f3f3;
+border-top:8px solid #00aaff;
+border-radius:50%;
+width:60px;
+height:60px;
+animation:girar 1s linear infinite;
+}
+
+@keyframes girar{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+.sucesso{
+display:none;
+text-align:center;
+font-size:24px;
+color:green;
+margin-top:20px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#222;
+color:white;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>SmartBottle</h1>
+<p>Hidratação inteligente para o seu dia</p>
+</header>
+
+<section class="produto">
+
+<h2>O que é?</h2>
+
+<img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8">
+
+<p>
+A SmartBottle lembra você de beber água e melhora sua hidratação diária.
+</p>
+
+</section>
+
+<section>
+
+<h2>Benefícios</h2>
+
+<div class="beneficios">
+
+<div class="card">
+<h3>Mais saúde</h3>
+<p>Ajuda você a beber água todos os dias.</p>
+</div>
+
+<div class="card">
+<h3>Lembretes</h3>
+<p>Luz LED avisa quando beber água.</p>
+</div>
+
+<div class="card">
+<h3>Conecta com celular</h3>
+<p>Controle sua hidratação pelo aplicativo.</p>
+</div>
+
+</div>
+
+<div class="preco">
+
+<p><strong>R$149,90</strong></p>
+
+<button class="botao" onclick="mostrarCompra()">
+Compre agora
+</button>
+
+</div>
+
+<div class="compra" id="compra">
+
+<h2>Pagamento</h2>
+
+<input placeholder="Nome no cartão">
+<input placeholder="Número do cartão">
+<input placeholder="Validade">
+<input placeholder="CVV">
+
+<button class="botao" onclick="finalizarCompra()">
+Finalizar compra
+</button>
+
+<div class="loader" id="loader"></div>
+
+<div class="sucesso" id="sucesso">
+Compra finalizada com sucesso
+</div>
+
+<div class="qrcode">
+
+<h3>Ou pague com QR Code</h3>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=SmartBottlePagamento">
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+Produto fictício criado para trabalho escolar
+</footer>
+
+<script>
+
+function mostrarCompra(){
+document.getElementById("compra").style.display="block";
+}
+
+function finalizarCompra(){
+
+document.getElementById("loader").style.display="block";
+
+setTimeout(function(){
+
+document.getElementById("loader").style.display="none";
+document.getElementById("sucesso").style.display="block";
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
